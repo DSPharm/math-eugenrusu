@@ -1,5 +1,7 @@
 # Matematică VI–XII
 
-Interactive Romanian-language mathematics reference for the Moldova curriculum (secondary school VI–IX; high school X–XII, real track). Original lessons based on the 2019/2020 curriculum, with marked 2026 transition and extensions. Static implementation, no student accounts, no server-side personal data, no analytics or payments. Progress is stored only on the visitor's device.
+Manual interactiv în limba română, realizat independent pentru curriculumul Republicii Moldova (VI–IX; X–XII profil real). 53 de module, 51 de figuri, exerciții de verificare și laboratoare vizuale. Material gratuit; fără conturi, analitică, plăți sau stocare de date pe server. Progresul rămâne în browser.
 
-`dist/` is a buildless static site. `index.html` loads the lesson data, original quizzes and interactive mathematical visualizations. Deploy only the `dist` directory. This repository is private; the educational website is intended for public reading.
+Site static fără build. GitHub Pages: Deploy from a branch, `main`, `/ (root)`. Domeniu: `math.eugenrusu.com`. CSS și JS folosesc URL-uri relative. `.nojekyll` dezactivează procesarea Jekyll.
+
+La actualizări, schimbați versiunea fișierelor CSS/JS în `index.html` pentru a evita cache-ul vechi. Modificările pe `main` se publică automat după configurarea Pages.
