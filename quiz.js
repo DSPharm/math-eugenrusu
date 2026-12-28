@@ -35,7 +35,7 @@ window.QUIZ = {
 "M10.03":["Care este restul împărțirii lui P(x)=x³−3x+1 la x−2?",3,"Teorema restului: R=P(2).","P(2)=8−6+1=3."],
 "M10.04":["f(x)=x+1, g(x)=2x. Calculează (f∘g)(3).",7,"Aplică întâi g, apoi f.","g(3)=6; f(6)=7."],
 "M10.05":["Rezolvă 3^(x+1)=81. Scrie x.",3,"81=3⁴.","x+1=4, deci x=3."],
-"M10.06":["Pentru 300°, care este unghiul de referință (în grade)?",60,"Cadranul IV: măsoară unghiul ascuțit față de semiaxa Ox pozitivă.","360°−300°=60°. Sinusul este negativ, cosinusul pozitiv. sin 300°=−√3/2, cos 300°=1/2."],
+"M10.06":["Pentru 315°, care este unghiul de referință (în grade)?",45,"Identifică mai întâi cadranul. În cadranul IV, referința se măsoară față de semiaxa Ox pozitivă, nu față de Oy.","360°−315°=45°. În cadranul IV sinusul este negativ și cosinusul pozitiv: sin 315°=−√2/2, cos 315°=√2/2."],
 "M10.07":["Din punctul exterior P, o tangentă PT și secanta PAB au PA=4 și PB=16. Calculează PT.",8,"PT²=PA·PB.","PT²=4·16=64, PT=8."],
 "M11.01":["Progresie aritmetică: a₁=5, d=3. Calculează a₈.",26,"aₙ=a₁+(n−1)d.","5+7·3=26."],
 "M11.02":["Calculează limita (x²−9)/(x−3) când x→3.",6,"Factorizează numărătorul pentru x≠3.","(x−3)(x+3)/(x−3)=x+3; limita este 6."],
