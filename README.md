@@ -9,3 +9,5 @@ Traseu: problemă reală → concept → reprezentare → aplicație cu model, p
 Site static fără build. GitHub Pages: Deploy from a branch, `main`, `/ (root)`. Domeniu: `math.eugenrusu.com`. CSS și JS folosesc URL-uri relative. `.nojekyll` dezactivează procesarea Jekyll.
 
 La actualizări, schimbați versiunea fișierelor CSS/JS în `index.html` pentru a evita cache-ul vechi. Modificările pe `main` se publică automat după configurarea Pages.
+
+Ediția cromatică 4: fond ivory, reguli bordo, condiții ocru, exemple verde, figuri violet, aplicații teracotă; etichete explicite și culori consecvente în trigonometrie. Repere Stewart/Clegg/Watson și EduResurse în pagina Metodă.

@@ -3,7 +3,7 @@
   // Original, buildless SVG simulations. These visuals model mathematical relations,
   // rather than decorate lessons. All inputs are bounded sliders with explicit units.
   const NS='http://www.w3.org/2000/svg';
-  const C={bg:'#f5f9fb',ink:'#18384d',muted:'#526b7a',grid:'#d6e5eb',blue:'#166e93',teal:'#168467',orange:'#b84f12',purple:'#7857a0',red:'#a73535',pale:'#d7edf5'};
+  const C={bg:'#fbf7f0',ink:'#4a3c3e',muted:'#80636a',grid:'#f1e4dc',blue:'#8b2a43',teal:'#2a6648',orange:'#a34b1c',purple:'#65417e',red:'#a32c2d',pale:'#f1e4dc'};
   const fmt=(n,p=3)=>Math.abs(n)<1e-10?'0':new Intl.NumberFormat('ro-MD',{maximumFractionDigits:p,useGrouping:false}).format(n);
   const H=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e};
   const S=(tag,attrs={},txt)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(txt!==undefined)e.textContent=txt;return e};
@@ -59,8 +59,8 @@
       run(root){setup(root,'Reducerea de preț, pe 100 de părți','Prețurile sunt exemple fictive. Colorează procentul redus și vezi câte părți rămân.','Predicție: pentru o reducere de 0%, prețul final se schimbă?',
         (svg,controls,out)=>{const price=slider(controls,'Preț inițial (lei):',50,500,10,200,draw),pc=slider(controls,'Reducere (%):',0,100,1,25,draw);
           function draw(){const P=price(),r=pc(),diff=P*r/100,final=P-diff;reset(svg,`Din 100 de părți, ${r} sunt reduse și ${100-r} rămân`,560,280);
-            for(let i=0;i<100;i++){const x=32+(i%10)*22,y=26+Math.floor(i/10)*22;svg.append(rect(x,y,19,19,i<r?'#e6aa80':'#90c9d9',i<r?C.orange:C.blue,{rx:2}));}
-            svg.append(rect(282,45,20,20,'#e6aa80',C.orange),text(314,60,`${r}% reducere`,{'text-anchor':'start'}),rect(282,85,20,20,'#90c9d9',C.blue),text(314,100,`${100-r}% rămâne`,{'text-anchor':'start'}),text(395,158,`Preț final: ${fmt(final,2)} lei`,{'font-weight':700,'font-size':18,fill:C.blue}),text(395,188,`Economie: ${fmt(diff,2)} lei`,{fill:C.orange}));
+            for(let i=0;i<100;i++){const x=32+(i%10)*22,y=26+Math.floor(i/10)*22;svg.append(rect(x,y,19,19,i<r?'#e6aa80':'#e6c9d1',i<r?C.orange:C.blue,{rx:2}));}
+            svg.append(rect(282,45,20,20,'#e6aa80',C.orange),text(314,60,`${r}% reducere`,{'text-anchor':'start'}),rect(282,85,20,20,'#e6c9d1',C.blue),text(314,100,`${100-r}% rămâne`,{'text-anchor':'start'}),text(395,158,`Preț final: ${fmt(final,2)} lei`,{'font-weight':700,'font-size':18,fill:C.blue}),text(395,188,`Economie: ${fmt(diff,2)} lei`,{fill:C.orange}));
             out.textContent=`${r}/100 × ${P} = ${fmt(diff,2)} lei reducere. ${P} − ${fmt(diff,2)} = ${fmt(final,2)} lei. Dacă reducerea este 100%, prețul final este 0.`;
           }draw();
         });}
@@ -70,7 +70,7 @@
       run(root){setup(root,'Pavaj dreptunghiular','Un pătrat desenat reprezintă o placă de 1 m × 1 m, fără rosturi.','Ce se schimbă dacă dublezi doar lățimea: aria, perimetrul sau ambele?',
         (svg,controls,out)=>{const a=slider(controls,'Lungime (m):',1,12,1,6,draw),b=slider(controls,'Lățime (m):',1,8,1,4,draw);
           function draw(){const A=a(),B=b(),k=Math.min(430/A,205/B),w=A*k,h=B*k,x=280-w/2,y=130-h/2;reset(svg,`Dreptunghi cu ${A} coloane și ${B} rânduri`,560,290);
-            for(let i=0;i<A;i++)for(let j=0;j<B;j++)svg.append(rect(x+i*k,y+j*k,k,k,(i+j)%2?'#d6edf3':'#b7dfe9','#739fae'));
+            for(let i=0;i<A;i++)for(let j=0;j<B;j++)svg.append(rect(x+i*k,y+j*k,k,k,(i+j)%2?'#f1e4dc':'#e6c9d1','#b77d8a'));
             svg.append(rect(x,y,w,h,'none',C.orange,{'stroke-width':3}),text(x+w/2,y+h+25,`${A} m`),text(x-12,y+h/2+5,`${B} m`,{'text-anchor':'end'}));
             out.textContent=`Aria: ${A} × ${B} = ${A*B} m² (${A*B} plăci). Perimetrul: 2 × (${A} + ${B}) = ${2*(A+B)} m.`;
           }draw();
@@ -80,7 +80,7 @@
       caption:'Descompune un dreptunghi în două părți pentru a vedea distributivitatea.',
       run(root){setup(root,'De ce funcționează a(b+c)=ab+ac?','Imaginează-ți un covor împărțit în două porțiuni alăturate. Lungimile a, b și c sunt în aceeași unitate.','Predicție: dacă mărești b cu 1, cu cât crește aria totală?',
         (svg,controls,out)=>{const a=slider(controls,'Înălțime a:',1,7,1,3,draw),b=slider(controls,'Lățime b:',1,8,1,4,draw),c=slider(controls,'Lățime c:',1,8,1,2,draw);
-          function draw(){const A=a(),B=b(),D=c(),k=Math.min(470/(B+D),185/A),w=(B+D)*k,h=A*k,x=280-w/2,y=55;reset(svg,`Aria totală ${A*(B+D)}, două arii ${A*B} și ${A*D}`,560,290);svg.append(rect(x,y,B*k,h,'#c4e5ed',C.blue),rect(x+B*k,y,D*k,h,'#f0ceb6',C.orange),text(x+B*k/2,y+h/2+5,`${A*B}`,{'font-weight':700,'font-size':18}),text(x+B*k+D*k/2,y+h/2+5,`${A*D}`,{'font-weight':700,'font-size':18}),text(x+B*k/2,y-12,`b=${B}`),text(x+B*k+D*k/2,y-12,`c=${D}`),text(x-8,y+h/2,`a=${A}`,{'text-anchor':'end'}),text(280,y+h+24,`b+c=${B+D}`));
+          function draw(){const A=a(),B=b(),D=c(),k=Math.min(470/(B+D),185/A),w=(B+D)*k,h=A*k,x=280-w/2,y=55;reset(svg,`Aria totală ${A*(B+D)}, două arii ${A*B} și ${A*D}`,560,290);svg.append(rect(x,y,B*k,h,'#f1e4dc',C.blue),rect(x+B*k,y,D*k,h,'#f0ceb6',C.orange),text(x+B*k/2,y+h/2+5,`${A*B}`,{'font-weight':700,'font-size':18}),text(x+B*k+D*k/2,y+h/2+5,`${A*D}`,{'font-weight':700,'font-size':18}),text(x+B*k/2,y-12,`b=${B}`),text(x+B*k+D*k/2,y-12,`c=${D}`),text(x-8,y+h/2,`a=${A}`,{'text-anchor':'end'}),text(280,y+h+24,`b+c=${B+D}`));
             out.textContent=`${A} × (${B} + ${D}) = ${A*(B+D)}. Separat: ${A} × ${B} + ${A} × ${D} = ${A*B} + ${A*D} = ${A*(B+D)}. Generalizarea este a(b+c)=ab+ac.`;
           }draw();
         });}
@@ -90,8 +90,8 @@
       run(root){setup(root,'Ecuația ca balanță','În acest model, x este o masă necunoscută, iar numărul de pachete și masele cunoscute sunt pozitive. Ambele tăvi au masă totală egală.','Încearcă 3x+2=14. Scade 2 de pe ambele tăvi, apoi împarte la 3.',
         (svg,controls,out)=>{const a=slider(controls,'Pachete identice a:',1,5,1,3,draw),b=slider(controls,'Masă suplimentară b (kg):',0,10,1,2,draw),c=slider(controls,'Masa totală c (kg):',12,30,1,14,draw),s=slider(controls,'Etapă (0 inițial, 1 scădere, 2 împărțire):',0,2,1,0,draw);
           function draw(){const A=a(),B=b(),T=c(),step=s(),x=(T-B)/A;reset(svg,step===2?`Balanță la etapa ${step}, soluția ${fmt(x)} kg`:`Balanță la etapa ${step}, două tăvi echilibrate`,560,275);const n=step===2?1:A;
-            svg.append(line(86,202,474,202,C.ink,4),poly([[280,202],[252,246],[308,246]],'#bfd6de',C.muted),line(86,202,86,166,C.muted),line(234,202,234,166,C.muted),line(326,202,326,166,C.muted),line(474,202,474,166,C.muted),rect(86,163,148,8,'#bad4de',C.blue),rect(326,163,148,8,'#bad4de',C.blue));
-            const k=Math.min(34,110/n),leftX=160-n*k/2;for(let i=0;i<n;i++)svg.append(rect(leftX+i*k,110,k-3,48,'#c6e4ee',C.blue,{rx:3}),text(leftX+i*k+(k-3)/2,139,'x',{'font-weight':700}));if(step===0&&B>0)svg.append(rect(119,74,82,28,'#f1cfb9',C.orange,{rx:3}),text(160,93,`+${B} kg`,{'font-weight':700}));const mass=step===0?T:step===1?T-B:x;
+            svg.append(line(86,202,474,202,C.ink,4),poly([[280,202],[252,246],[308,246]],'#e6c9d1',C.muted),line(86,202,86,166,C.muted),line(234,202,234,166,C.muted),line(326,202,326,166,C.muted),line(474,202,474,166,C.muted),rect(86,163,148,8,'#e6c9d1',C.blue),rect(326,163,148,8,'#e6c9d1',C.blue));
+            const k=Math.min(34,110/n),leftX=160-n*k/2;for(let i=0;i<n;i++)svg.append(rect(leftX+i*k,110,k-3,48,'#f1e4dc',C.blue,{rx:3}),text(leftX+i*k+(k-3)/2,139,'x',{'font-weight':700}));if(step===0&&B>0)svg.append(rect(119,74,82,28,'#f1cfb9',C.orange,{rx:3}),text(160,93,`+${B} kg`,{'font-weight':700}));const mass=step===0?T:step===1?T-B:x;
             svg.append(rect(353,104,94,54,'#d4e9d9',C.teal,{rx:4}),text(400,135,`${fmt(mass)} kg`,{'font-weight':700}),text(160,48,step===0?`${A}x + ${B}`:step===1?`${A}x`:'x',{'font-weight':700,'font-size':19}),text(400,48,step===0?`${T}`:step===1?`${T-B}`:`${fmt(x)}`,{'font-weight':700,'font-size':19}),text(280,48,'=',{'font-weight':700,'font-size':22}));
             out.textContent=step===0?`${A}x+${B}=${T}. Înainte de a schimba modelul, decide ce operație elimină termenul +${B}.`:step===1?`${A}x=${T}−${B}=${T-B}. Acum împarte ambii membri cu ${A}.`:`x=(${T}−${B})/${A}=${fmt(x)} kg${Number.isInteger(x)?'':' (aproximare; fracția afișată este exactă)'}. Verificare: ${A} × ((${T}−${B})/${A}) + ${B} = ${T}.`;
           }draw();
@@ -133,7 +133,7 @@
       caption:'Probabilitatea ca pondere din toate rezultatele echiprobabile.',
       run(root){setup(root,'Extrage o bilă','Un săculeț conține bile identice ca formă și masă, roșii sau albastre. Alegem o bilă uniform la întâmplare.','Ce probabilitate are evenimentul „bilă roșie” dacă nu există bile roșii?',
         (svg,controls,out)=>{const r=slider(controls,'Bile roșii:',0,16,1,5,draw),b=slider(controls,'Bile albastre:',0,16,1,7,draw);
-          function draw(){const R=r(),B=b(),N=R+B;reset(svg,`${R} bile roșii și ${B} albastre, total ${N}`,560,260);svg.append(rect(47,24,466,170,'#e9f2f5','#9eb7c3',{rx:18}));
+          function draw(){const R=r(),B=b(),N=R+B;reset(svg,`${R} bile roșii și ${B} albastre, total ${N}`,560,260);svg.append(rect(47,24,466,170,'#fbf7f0','#e6c9d1',{rx:18}));
             for(let i=0;i<N;i++)svg.append(circle(78+(i%8)*57,51+Math.floor(i/8)*39,13,i<R?C.red:C.blue,{stroke:'#fff','stroke-width':2}));
             if(!N)svg.append(text(280,115,'Săculeț gol – nu se poate extrage o bilă.'));
             svg.append(circle(112,224,8,C.red),text(130,229,`Roșii: ${R}`,{'text-anchor':'start'}),circle(330,224,8,C.blue),text(348,229,`Albastre: ${B}`,{'text-anchor':'start'}));
@@ -147,7 +147,7 @@
         (svg,controls,out)=>{const r=slider(controls,'Rază r (dm):',1,6,.5,2,draw),h=slider(controls,'Înălțime h (dm):',1,10,.5,4,draw);
           function draw(){const R=r(),H=h(),V=Math.PI*R*R*H,sc=Math.min(185/(2*R),155/H),rx=R*sc,ry=rx*.25,y=66+ry,hh=H*sc,cx=256;
             reset(svg,`Cilindru cu rază ${fmt(R)} și înălțime ${fmt(H)} dm, volum ${fmt(V,2)} litri`,560,290);
-            svg.append(S('ellipse',{cx,cy:y+hh,rx,ry,fill:'#a6d8e7',stroke:C.blue,'stroke-width':2}),rect(cx-rx,y,2*rx,hh,'#c4e5ed','none'),line(cx-rx,y,cx-rx,y+hh,C.blue),line(cx+rx,y,cx+rx,y+hh,C.blue),S('ellipse',{cx,cy:y,rx,ry,fill:'#e2f2f6',stroke:C.blue,'stroke-width':2}),line(cx,y,cx+rx,y,C.orange,3),circle(cx,y,3,C.orange),text(cx+rx/2,y-9,`r=${fmt(R)} dm`,{fill:C.orange}),line(cx+rx+25,y,cx+rx+25,y+hh,C.teal,2),line(cx+rx+18,y,cx+rx+32,y,C.teal,2),line(cx+rx+18,y+hh,cx+rx+32,y+hh,C.teal,2),text(cx+rx+34,y+hh/2,`h=${fmt(H)} dm`,{'text-anchor':'start',fill:C.teal}));
+            svg.append(S('ellipse',{cx,cy:y+hh,rx,ry,fill:'#e6c9d1',stroke:C.blue,'stroke-width':2}),rect(cx-rx,y,2*rx,hh,'#f1e4dc','none'),line(cx-rx,y,cx-rx,y+hh,C.blue),line(cx+rx,y,cx+rx,y+hh,C.blue),S('ellipse',{cx,cy:y,rx,ry,fill:'#f1e4dc',stroke:C.blue,'stroke-width':2}),line(cx,y,cx+rx,y,C.orange,3),circle(cx,y,3,C.orange),text(cx+rx/2,y-9,`r=${fmt(R)} dm`,{fill:C.orange}),line(cx+rx+25,y,cx+rx+25,y+hh,C.teal,2),line(cx+rx+18,y,cx+rx+32,y,C.teal,2),line(cx+rx+18,y+hh,cx+rx+32,y+hh,C.teal,2),text(cx+rx+34,y+hh/2,`h=${fmt(H)} dm`,{'text-anchor':'start',fill:C.teal}));
             out.textContent=`A_b=πr²=${fmt(R*R)}π dm². Volumul V=πr²h=${fmt(R*R*H)}π dm³ ≈ ${fmt(V,2)} L (1 dm³ = 1 L).`;
           }draw();
         });}
@@ -158,7 +158,7 @@
         (svg,controls,out)=>{const d=slider(controls,'Distanță orizontală (m):',2,25,1,12,draw),a=slider(controls,'Unghi de elevație (grade):',15,70,1,35,draw),e=slider(controls,'Înălțime ochi (m):',1.2,2,.1,1.6,draw);
           function draw(){const D=d(),A=a(),E=e(),delta=D*Math.tan(A*Math.PI/180),hh=E+delta,k=Math.min(360/D,220/hh),x0=85,y0=248,x1=x0+D*k,eye=y0-E*k,top=y0-hh*k;
             reset(svg,`Distanță ${D} metri, elevație ${A} grade, înălțime copac aproximativ ${fmt(hh,2)} metri`,560,300);
-            svg.append(line(30,y0,530,y0,C.muted,2),line(x1,y0,x1,top,C.teal,4),poly([[x0,eye],[x1,eye],[x1,top]],'#d8edf5',C.blue),line(x0,eye,x1,top,C.orange,3),line(x0,y0,x0,eye,C.ink,3),circle(x0,eye,5,C.orange),circle(x1,top,5,C.teal),line(x0,y0,x1,y0,C.blue,2),text((x0+x1)/2,y0+20,`d=${D} m`),text(x1+9,(top+eye)/2,`Δh≈${fmt(delta,1)} m`,{'text-anchor':'start',fill:C.teal}),text(x0-10,eye-11,`${fmt(E)} m ochi`,{'text-anchor':'end','font-size':12}),S('path',{d:`M ${x0+Math.min(24,D*k*.4)} ${eye} A ${Math.min(24,D*k*.4)} ${Math.min(24,D*k*.4)} 0 0 0 ${x0+Math.min(24,D*k*.4)*Math.cos(A*Math.PI/180)} ${eye-Math.min(24,D*k*.4)*Math.sin(A*Math.PI/180)}`,fill:'none',stroke:C.orange,'stroke-width':2}),text(x0+30,eye-22,`${A}°`,{'text-anchor':'start',fill:C.orange,'font-weight':700}));
+            svg.append(line(30,y0,530,y0,C.muted,2),line(x1,y0,x1,top,C.teal,4),poly([[x0,eye],[x1,eye],[x1,top]],'#f1e4dc',C.blue),line(x0,eye,x1,top,C.orange,3),line(x0,y0,x0,eye,C.ink,3),circle(x0,eye,5,C.orange),circle(x1,top,5,C.teal),line(x0,y0,x1,y0,C.blue,2),text((x0+x1)/2,y0+20,`d=${D} m`),text(x1+9,(top+eye)/2,`Δh≈${fmt(delta,1)} m`,{'text-anchor':'start',fill:C.teal}),text(x0-10,eye-11,`${fmt(E)} m ochi`,{'text-anchor':'end','font-size':12}),S('path',{d:`M ${x0+Math.min(24,D*k*.4)} ${eye} A ${Math.min(24,D*k*.4)} ${Math.min(24,D*k*.4)} 0 0 0 ${x0+Math.min(24,D*k*.4)*Math.cos(A*Math.PI/180)} ${eye-Math.min(24,D*k*.4)*Math.sin(A*Math.PI/180)}`,fill:'none',stroke:C.orange,'stroke-width':2}),text(x0+30,eye-22,`${A}°`,{'text-anchor':'start',fill:C.orange,'font-weight':700}));
             out.textContent=`tan θ=Δh/d ⇒ Δh=d·tan θ. Așadar h=${fmt(E)}+${D}·tan(${A}°)≈${fmt(hh,2)} m. Model aproximativ: teren plat și măsurători ideale.`;
           }draw();
         });}
@@ -177,7 +177,7 @@
       run(root){setup(root,'Economii lunare planificate','Model fictiv: economisești o anumită sumă în prima lună, iar în fiecare lună următoare adaugi aceeași sumă la contribuția lunară. Nu se calculează dobândă.','Ce înseamnă d=0 pentru șir și pentru suma economisită?',
         (svg,controls,out)=>{const a=slider(controls,'Prima contribuție a₁ (lei):',50,500,50,100,draw),d=slider(controls,'Creștere lunară d (lei):',0,100,10,20,draw),n=slider(controls,'Număr de luni n:',1,12,1,6,draw);
           function draw(){const A=a(),D=d(),N=n(),last=A+(N-1)*D,total=N*(A+last)/2,W=480/N;reset(svg,`Contribuții lunare: de la ${A} la ${last} lei, ${N} luni`,560,280);
-            svg.append(line(40,238,520,238,C.muted));for(let i=0;i<N;i++){const v=A+i*D,h=180*v/last,x=40+i*W+4;svg.append(rect(x,238-h,W-8,h,'#b6dfe9',C.blue,{rx:2}),text(x+(W-8)/2,238-h-6,fmt(v),{'font-size':N>8?10:12,'font-weight':700}),text(x+(W-8)/2,255,i+1,{'font-size':12}));}
+            svg.append(line(40,238,520,238,C.muted));for(let i=0;i<N;i++){const v=A+i*D,h=180*v/last,x=40+i*W+4;svg.append(rect(x,238-h,W-8,h,'#e6c9d1',C.blue,{rx:2}),text(x+(W-8)/2,238-h-6,fmt(v),{'font-size':N>8?10:12,'font-weight':700}),text(x+(W-8)/2,255,i+1,{'font-size':12}));}
             out.textContent=`aₙ=${A}+(${N}−1)·${D}=${last} lei în ultima lună. Totalul Sₙ=${N}·(${A}+${last})/2=${fmt(total)} lei. Barele reprezintă contribuțiile lunare, nu totalul acumulat.`;
           }draw();
         });}
@@ -210,7 +210,7 @@
         (svg,controls,out)=>{const ab=slider(controls,'A și B (persoane):',0,20,1,12,draw),an=slider(controls,'A și nu B:',0,20,1,4,draw),nb=slider(controls,'Nu A și B:',0,20,1,3,draw),nn=slider(controls,'Nu A și nu B:',0,20,1,9,draw);
           function draw(){const X=ab(),Y=an(),Z=nb(),W=nn(),B=X+Z,N=B+Y+W;reset(svg,`Tabel cu patru categorii: ${X}, ${Y}, ${Z}, ${W}; total ${N}`,560,280);
             svg.append(text(232,38,'B: înainte de 8',{'font-weight':700}),text(400,38,'Nu B',{'font-weight':700}),text(75,103,'A: autobuz',{'text-anchor':'start'}),text(75,186,'Nu A',{'text-anchor':'start'}));
-            [[X,158,57,'#b7dbd1'],[Y,325,57,'#e7eef0'],[Z,158,140,'#b7dbd1'],[W,325,140,'#e7eef0']].forEach(([v,x,y,c])=>svg.append(rect(x,y,148,70,c,C.muted,{rx:4}),text(x+74,y+42,v,{'font-size':22,'font-weight':700})));
+            [[X,158,57,'#b7dbd1'],[Y,325,57,'#f1e4dc'],[Z,158,140,'#b7dbd1'],[W,325,140,'#f1e4dc']].forEach(([v,x,y,c])=>svg.append(rect(x,y,148,70,c,C.muted,{rx:4}),text(x+74,y+42,v,{'font-size':22,'font-weight':700})));
             svg.append(rect(148,48,168,171,'none',C.teal,{'stroke-width':3,'stroke-dasharray':'5 4',rx:9}),text(232,240,`Total B = ${B}`,{'font-weight':700,fill:C.teal}),text(400,240,`Total = ${N}`));
             out.textContent=N?`P(A)=${X+Y}/${N} ≈ ${fmt(100*(X+Y)/N,2)}%. ${B?`P(A|B)=${X}/${B} ≈ ${fmt(100*X/B,2)}%. Numitorul se restrânge la persoanele din B (coloana verde).`:'P(A|B) nu este definită: B este imposibil în acest grup.'}`:'Grupul este gol: nu există experiment aleatoriu definit.';
           }draw();

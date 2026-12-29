@@ -2,6 +2,9 @@
 // Original Romanian teaching framework. Links reference the pedagogical approaches,
 // not copied lesson text or images. The MD curriculum remains the content authority.
 window.MATH_METHOD_SOURCES=[
+ ['SUA · James Stewart, Daniel Clegg și Saleem Watson, Calculus (ediția 9)','Eșantionul editorial prezintă teoremele distinct de exemple, desene matematice asociate explicațiilor și soluții etapizate. Adaptăm acest principiu într-o paletă proprie, fără albastru.','https://blog.cengage.com/sneak-peek-new-editions-of-stewart-clegg-watson-calculus/'],
+ ['Republica Moldova · EduResurse','Manualele școlare VI–XII și programele naționale sunt repere pentru ordinea materiei. Conținutul publicat aici rămâne original.','https://eduresurse.gov.md/'],
+ ['Estonia · Matemaatika õpivaramu (Jan Willemson)','Volume independente accesibile de studiu, cu explicații și justificări; exemplele experimentale nu înlocuiesc curriculumul moldovenesc.','https://varamu.eu/gumnaasiumi-reaalharu-matemaatikaopik/'],
  ['Singapore · Dimensions Math 6–8','Model concret → reprezentare vizuală → simbol; exemplu, practică și transfer în viața reală.','https://www.singaporemath.com/products/dimensions-math-textbook-6a'],
  ['Japonia · Tokyo Shoseki, 新編 新しい数学','Descoperă problema, planifică rezolvarea, rezolvă și reflectează. Manualul include simulări pentru studiul de acasă.','https://ten.tokyo-shoseki.co.jp/text/chu_current/sugaku/point.html'],
  ['Anglia · White Rose / Collins KS3','Noțiuni în pași mici, reprezentări concrete și vizuale, fluență, justificare și rezolvarea problemelor.','https://collins.co.uk/collections/white-rose-maths/products/9780008400880'],
